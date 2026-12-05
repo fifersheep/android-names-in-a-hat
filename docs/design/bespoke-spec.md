@@ -58,6 +58,9 @@ Everything in the 3.0 spec stands unless this table changes it.
 | SD10 | Folding or unfolding keeps the user's place ([Continuity](#continuity)) | 2026-11-20 |
 | SD11 | If a name has any letter DM Serif Display lacks, the **whole name** uses the system serif | 2026-11-20 |
 | SD12 | Foldable coverage is for this design only, not 3.0 | 2026-11-20 |
+| SD13 | Don't build the decorative "List · No. 07" and "On stage" labels shown on the canvas (was Q1) | 2026-12-05 |
+| SD14 | Don't build the "Backstage" label above "Your lists" in the Lists strip (was Q2) | 2026-12-05 |
+| SD15 | **v3 waits for this design.** 3.0's Material look does not ship; NAM-13 (hardening and cutover) comes after S1–S8 (was Q6) | 2026-12-05 |
 
 <a id="look"></a>
 ## Look
@@ -376,7 +379,7 @@ Not counted, on purpose: disabled controls; decoration; the gauge strip, which r
 | Reveal Done (ghost) on stage | `dockOn` / `stage` | 4.5 | 10.47 | 13.23 |
 | Reveal gold button vs stage (UI) | `gold` / `stage` | 3.0 | 7.96 | 10.06 |
 | Tabletop reveal "14 left" on floor | `#C3C0FF` / `floor` | 4.5 | 10.03 | 11.44 |
-| Lists strip: section label | `paneSoft` / `pane` | 4.5 | 7.94 | 11.28 |
+| Lists strip: section label (not built, SD14) | `paneSoft` / `pane` | 4.5 | 7.94 | 11.28 |
 | Lists strip: title | `#FFFFFF` / `pane` | 4.5 | 13.55 | 19.25 |
 | Lists strip: empty-state body | `#E2DFFF` / `pane` | 4.5 | 10.47 | 14.88 |
 | Tabletop table: small labels | `tableSoft` / `table` | 4.5 | 7.94 | 7.89 |
@@ -438,12 +441,9 @@ All OFL, from Google Fonts, **bundled** in `res/font` (classrooms are often offl
 
 | # | Question | Recommendation |
 |---|---|---|
-| Q1 | The canvas shows "List · No. 07" over the Draw title and "On stage" on large screens. There is no data behind the number | Don't build them |
-| Q2 | The Lists strip has a "Backstage" label above "Your lists" | Don't build it; the title says it |
-| Q3 | Haptic fallbacks below API 29/30/34 | Check on `niah_api30` and an API 26 image before S1 closes |
-| Q4 | 720 dp was chosen from typical unfolded widths, not measured devices | Confirm on Pixel Fold and Galaxy Z Fold emulators in S7 |
-| Q5 | Play's foldable screenshot rules: Google's blog says 3 foldable screenshots from April 2027; the requirements page lists 1:1 unfolded, 4:3 unfolded and 4:3 folded sizes | Check Play Console before store art (NAM-13) |
-| Q6 | Does v3 ship with 3.0's look, or wait for this design? | Decide at planning |
+| Q3 | Haptic fallbacks below API 29/30/34 | The owner checks them on `niah_api26` and `niah_api30` after the foldable work (S7) |
+| Q4 | Does 720 dp work on real foldables? | The `Pixel_10_Pro_Fold` AVD unfolds to about **852 × 883 dp** (2076 × 2152 px at 390 dpi; hinge down the middle) and folds to about 443 × 970 dp. It is above 840 dp, so it gets two panes under either rule, and it covers book, tabletop, fold/unfold and the outer screen. The **720–839 dp band** the rule exists for needs a narrower window: in S7, override the density on that AVD (`adb shell wm density <dpi>`, e.g. 456 → about 728 dp wide; `wm density reset` after) to sweep 700, 730 and 800 dp |
+| Q5 | Play's foldable screenshot rules | Before store art (NAM-13), check in Play Console (Store presence → Main store listing → Graphics): (1) is there a foldable screenshot section for this app; (2) does the April 2027 rule apply to all apps or only games (Google's posts mention both); (3) how many are required (the blog says 3, plus 2 phone); (4) which sizes are accepted (the requirements page lists 1:1 unfolded, 4:3 unfolded, 4:3 folded) and the pixel limits |
 
 <a id="handoffs"></a>
 ## Hand-offs ⇢
@@ -455,7 +455,7 @@ Code this spec asks for but does not change:
 - ⇢ Remove `MaterialExpressiveTheme` / `MotionScheme.expressive()` and dynamic colour from `ui/theme`.
 - ⇢ Add the fonts to `res/font` (Bricolage instanced with `font_cost.py`).
 - ⇢ A name-font fallback helper (SD11) and a haptics helper (SD6).
-- ⇢ Screenshot tests (Roborazzi on the existing Robolectric setup) and a foldable emulator.
+- ⇢ Screenshot tests (Roborazzi on the existing Robolectric setup).
 
 <a id="tickets"></a>
 ## Tickets
@@ -470,10 +470,10 @@ Reuse as they are: `:shared` (domain, Room, DataStore), all six screen ViewModel
 | S4 | **Draw:** slips, gauge and strip, top bar with pencil, sort re-deal, put-back sheet, stamps after reveal, empty states, landscape | `DrawComponents`, `DrawScreen` | L | S1, S5 |
 | S5 | **Hat dock:** three states, bottom / side / table layouts, count peek, morphs, haptics | Stepper + Draw button | M–L | S1 |
 | S6 | **Reveal stage:** set, curtains, spotlight, sparks, fly-out, timing (SD4), four layouts, reduced motion | `Reveal.kt` | L | S1 |
-| S7 | **Adaptive:** 720 dp two panes, Lists strip, book and tabletop, continuity tests, foldable emulator | `Layout.kt`, list-detail setup | L | S2–S6 |
+| S7 | **Adaptive:** 720 dp two panes, Lists strip, book and tabletop, continuity tests on the `Pixel_10_Pro_Fold` AVD plus the density sweep (Q4) | `Layout.kt`, list-detail setup | L | S2–S6 |
 | S8 | **Screenshot tests and Play foldable screenshots** | — | M | S2–S7 |
 
-Riskiest: S6 (choreography across four layouts), S7 (posture testing needs a foldable emulator; the current AVDs are not foldables) and visual drift across screens, layouts and themes (S8).
+Riskiest: S6 (choreography across four layouts), S7 (postures and fold/unfold continuity are new ground; the `Pixel_10_Pro_Fold` AVD covers them, and the 720–839 dp band needs the density sweep) and visual drift across screens, layouts and themes (S8).
 
 <a id="screenshots"></a>
 ## Play screenshots
@@ -504,6 +504,6 @@ All on the canvas, light and dark (each has a theme switch; most have a state sw
 <a id="links"></a>
 ## Links
 
-- Design canvas: https://claude.ai/artifact/FvUfd2xXhpxpe1G9q286zx (private until shared from its Share menu)
+- Design canvas: https://claude.ai/artifact/FvUfd2xXhpxpe1G9q286zx (private until shared from its Share menu). It still shows the labels SD13 and SD14 drop.
 - 3.0 spec: [3.0-spec.md](3.0-spec.md)
 - Checks: [`bespoke-checks/`](bespoke-checks/)
