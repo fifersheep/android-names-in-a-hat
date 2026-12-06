@@ -462,16 +462,16 @@ Code this spec asks for but does not change:
 
 Reuse as they are: `:shared` (domain, Room, DataStore), all six screen ViewModels and their tests, navigation keys and back stack, delayed delete, launch routing. The UI layer (about 2,900 lines today) is rebuilt. Sizes are relative to 3.0's screen tickets (NAM-8, 9, 10, 12: 1,200–2,700 changed lines each).
 
-| # | Ticket | Replaces | Size | Needs |
-|---|---|---|---|---|
-| S1 | **Theme and kit:** tokens, fonts, type, name fallback, haptics helper, gold/ink/ghost buttons, ticket snackbar, menus | `ui/theme/*` | M | — |
-| S2 | **Lists:** ticket shape and card, header, New list, deal-in, options menu, About sheet, empty state, landscape | `ListsScreen`, `AboutSheet` | M | S1 |
-| S3 | **Edit list:** register, list name field, add bar, row animations, states, landscape | `EditListScreen`, `EditNamesSection` | M | S1 |
-| S4 | **Draw:** slips, gauge and strip, top bar with pencil, sort re-deal, put-back sheet, stamps after reveal, empty states, landscape | `DrawComponents`, `DrawScreen` | L | S1, S5 |
-| S5 | **Hat dock:** three states, bottom / side / table layouts, count peek, morphs, haptics | Stepper + Draw button | M–L | S1 |
-| S6 | **Reveal stage:** set, curtains, spotlight, sparks, fly-out, timing (SD4), four layouts, reduced motion | `Reveal.kt` | L | S1 |
-| S7 | **Adaptive:** 720 dp two panes, Lists strip, book and tabletop, continuity tests on the `Pixel_10_Pro_Fold` AVD plus the density sweep (Q4) | `Layout.kt`, list-detail setup | L | S2–S6 |
-| S8 | **Screenshot tests and Play foldable screenshots** | — | M | S2–S7 |
+| # | Linear | Ticket | Replaces | Size | Needs |
+|---|---|---|---|---|---|
+| S1 | NAM-15 | **Theme and kit:** tokens, fonts, type, name fallback, haptics helper, gold/ink/ghost buttons, ticket snackbar, menus | `ui/theme/*` | M | — |
+| S2 | NAM-16 | **Lists:** ticket shape and card, header, New list, deal-in, options menu, About sheet, empty state, landscape | `ListsScreen`, `AboutSheet` | M | S1 |
+| S3 | NAM-17 | **Edit list:** register, list name field, add bar, row animations, states, landscape | `EditListScreen`, `EditNamesSection` | M | S1 |
+| S4 | NAM-20 | **Draw:** slips, gauge and strip, top bar with pencil, sort re-deal, put-back sheet, stamps after reveal, empty states, landscape | `DrawComponents`, `DrawScreen` | L | S1, S5 |
+| S5 | NAM-18 | **Hat dock:** three states, bottom / side / table layouts, count peek, morphs, haptics | Stepper + Draw button | M–L | S1 |
+| S6 | NAM-19 | **Reveal stage:** set, curtains, spotlight, sparks, fly-out, timing (SD4), four layouts, reduced motion | `Reveal.kt` | L | S1 |
+| S7 | NAM-21 | **Adaptive:** 720 dp two panes, Lists strip, book and tabletop, continuity tests on the `Pixel_10_Pro_Fold` AVD plus the density sweep (Q4) | `Layout.kt`, list-detail setup | L | S2–S6 |
+| S8 | NAM-22 | **Screenshot tests and Play foldable screenshots** | — | M | S2–S7 |
 
 Riskiest: S6 (choreography across four layouts), S7 (postures and fold/unfold continuity are new ground; the `Pixel_10_Pro_Fold` AVD covers them, and the 720–839 dp band needs the density sweep) and visual drift across screens, layouts and themes (S8).
 
@@ -507,3 +507,4 @@ All on the canvas, light and dark (each has a theme switch; most have a state sw
 - Design canvas: https://claude.ai/artifact/FvUfd2xXhpxpe1G9q286zx (private until shared from its Share menu). It still shows the labels SD13 and SD14 drop.
 - 3.0 spec: [3.0-spec.md](3.0-spec.md)
 - Checks: [`bespoke-checks/`](bespoke-checks/)
+- Linear: NAM-14 (this spec); NAM-15 to NAM-22 (S1–S8); NAM-13 (hardening and cutover) waits for them
