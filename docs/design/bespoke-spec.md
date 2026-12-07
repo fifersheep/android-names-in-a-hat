@@ -1,6 +1,6 @@
 # Names in a Hat — bespoke design spec ("Stagecraft")
 
-Status: **draft for owner approval**. It builds on the [3.0 spec](3.0-spec.md) and replaces only what it says it replaces.
+Status: **approved by the owner on 2026-12-07** (NAM-14). It builds on the [3.0 spec](3.0-spec.md) and replaces only what it says it replaces.
 Mock-ups: the Claude Design canvas **Names in a Hat 3.1 — Bespoke** ([Links](#links)). The canvas is private and is the source of truth for visuals; this document is the source of truth for behaviour, values and scope.
 
 The section anchors are **frozen** once approved: tickets will link to them.
