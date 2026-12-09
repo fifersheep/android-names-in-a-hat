@@ -29,9 +29,11 @@ fun NamesTheme(
     }
 }
 
-/** Entry point to the Stagecraft design tokens: `Stagecraft.colors.gold`, … */
+/** Entry point to the Stagecraft design tokens: `Stagecraft.colors.gold`, `Stagecraft.type.button`, … */
 object Stagecraft {
     val colors: StagecraftColors
         @Composable @ReadOnlyComposable
         get() = LocalStagecraftColors.current
+
+    val type: StagecraftType get() = StagecraftType
 }

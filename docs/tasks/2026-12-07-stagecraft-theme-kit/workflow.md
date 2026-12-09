@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-Implementation: Task 3 (type and name fallback).
+Implementation: Task 4 (motion).
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
@@ -26,7 +26,7 @@ Implementation: Task 3 (type and name fallback).
 ## Progress
 - [x] 1. Fonts and coverage — release APK 15,053,459 → 15,192,907 B (+139,448 B ≈ 136 KB, AC2 ≤ 180 KB; assembleRelease, signed locally); DM Serif coverage 43 ranges / 333 code points
 - [x] 2. Tokens and theme
-- [ ] 3. Type and name fallback
+- [x] 3. Type and name fallback — NameFontTest 8/8, DrawChipSemanticsTest 4/4
 - [ ] 4. Motion
 - [ ] 5. Haptics
 - [ ] 6. Kit
@@ -35,3 +35,4 @@ Implementation: Task 3 (type and name fallback).
 ## Deviations
 <!-- record at the moment they happen, never reconstructed later -->
 - 2026-12-09 Task 2: StagecraftColors also carries the extra pairs from contrast.py (onAccent, dockHint=hint, paneSoft, table, tableSoft, sheet, link, fieldHint) so later tickets use the checked values; plan named only the §Colour table
+- 2026-12-09 Task 3: name rule checks letters, digits and combining marks only (spec SD11 says "letter"); whitespace, punctuation and symbols incl. emoji are ignored — plan assumption had said emoji → system serif
