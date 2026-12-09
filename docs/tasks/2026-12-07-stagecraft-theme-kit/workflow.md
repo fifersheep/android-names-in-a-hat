@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-Implementation: Task 5 (haptics).
+Implementation: Task 6 (kit).
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
@@ -28,7 +28,7 @@ Implementation: Task 5 (haptics).
 - [x] 2. Tokens and theme
 - [x] 3. Type and name fallback — NameFontTest 8/8, DrawChipSemanticsTest 4/4
 - [x] 4. Motion — compiles; on-device spring check folded into Task 7 smoke
-- [ ] 5. Haptics
+- [x] 5. Haptics — HapticsTest 2/2 (every moment at API 26/29/30/34 + edges); lintDebug clean
 - [ ] 6. Kit
 - [ ] 7. Close-out
 
@@ -36,3 +36,4 @@ Implementation: Task 5 (haptics).
 <!-- record at the moment they happen, never reconstructed later -->
 - 2026-12-09 Task 2: StagecraftColors also carries the extra pairs from contrast.py (onAccent, dockHint=hint, paneSoft, table, tableSoft, sheet, link, fieldHint) so later tickets use the checked values; plan named only the §Colour table
 - 2026-12-09 Task 3: name rule checks letters, digits and combining marks only (spec SD11 says "letter"); whitespace, punctuation and symbols incl. emoji are ignored — plan assumption had said emoji → system serif
+- 2026-12-09 Task 5: play-store-compliance.md — only the "verify before each upload" check was changed to allow VIBRATE; the line-87 bullet describes the shipped v2.6.1 and stays historical. HapticMoment splits the spec's "slip toggle, put back" row into SlipToggle + PutBack

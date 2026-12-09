@@ -93,7 +93,9 @@ that understates collection is itself a policy violation — that is exactly the
 rejection describes.
 
 Also verify before each upload:
-- no new `<uses-permission>` entries in `AndroidManifest.xml`;
+- no `<uses-permission>` entries in `AndroidManifest.xml` beyond `android.permission.VIBRATE`
+  (added in 3.x for the bespoke design's heavy-click haptic, NAM-15: a normal install-time
+  permission, no prompt, no data access, nothing to declare in Data safety);
 - `targetSdk` meets Play's current minimum target API requirement for updates;
 - if the shipping branch has an in-app "Privacy Policy" link, that it opens the live URL.
 
