@@ -6,7 +6,7 @@ ticket-id: NAM-15
 tracker-synced: In Engineering
 mode: full
 platforms: 
-phase: code-review
+phase: reporting
 branch: flow/stagecraft-theme-kit
 worktree: 
 created: 2026-12-07
@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-All 7 tasks done. Verify — scope: none (no platforms configured); `./gradlew --no-watch-fs :app:assembleDebug :shared:allTests :app:testDebugUnitTest :app:lintDebug` PASS at 7f14b66. Next: code-review — flow-reviewer against main...HEAD and plan.md.
+Review done (review.md): 1 blocking fixed (button min constraints), 3 advisories fixed, 1 recorded, 1 follow-up for S4/S6. Verify — scope: none (no platforms configured) — PASS at 8899975 (178 app tests). Next: reporting — report.md with evidence (screens/), open PR, move NAM-15 to In Review, hold at gate 2.
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
@@ -38,3 +38,4 @@ All 7 tasks done. Verify — scope: none (no platforms configured); `./gradlew -
 - 2026-12-09 Task 3: name rule checks letters, digits and combining marks only (spec SD11 says "letter"); whitespace, punctuation and symbols incl. emoji are ignored — plan assumption had said emoji → system serif
 - 2026-12-09 Task 5: play-store-compliance.md — only the "verify before each upload" check was changed to allow VIBRATE; the line-87 bullet describes the shipped v2.6.1 and stays historical. HapticMoment splits the spec's "slip toggle, put back" row into SlipToggle + PutBack
 - 2026-12-09 Task 6: added ui/components/StagePreviews.kt (light+dark multipreview annotation) — not in plan file list; PressableButton is private behind Gold/Ink/GhostButton
+- 2026-12-09 Task 4 (found in review): StagecraftMotionScheme fast/slow spatial also change damping (0.6/1400, 0.65/300), not only stiffness as plan said — documented in KDoc
