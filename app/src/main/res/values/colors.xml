@@ -2,4 +2,6 @@
 <resources>
     <!-- Icon background and splash background (spec "Launch" and "Icon"). -->
     <color name="top_hat_indigo">#35319A</color>
+    <!-- Window background before Compose draws: Stagecraft bg (bespoke spec "Colour"). Dark in values-night. -->
+    <color name="stagecraft_bg">#F3EFFA</color>
 </resources>

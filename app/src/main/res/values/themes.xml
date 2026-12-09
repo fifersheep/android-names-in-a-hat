@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Window theme only: Compose draws everything edge-to-edge (NamesTheme). Dark lives in values-night. -->
-    <style name="Theme.NamesInAHat" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.NamesInAHat" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/stagecraft_bg</item>
+    </style>
 
     <!--
         Launch theme for the platform splash (core-splashscreen). It shows until the launch route is

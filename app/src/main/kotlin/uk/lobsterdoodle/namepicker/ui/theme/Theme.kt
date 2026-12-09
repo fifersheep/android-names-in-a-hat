@@ -1,37 +1,37 @@
 package uk.lobsterdoodle.namepicker.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.MotionScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+
+/** The Stagecraft tokens for the current theme. Read through [Stagecraft.colors]. */
+internal val LocalStagecraftColors = staticCompositionLocalOf { StagecraftLight }
 
 /**
- * The 3.0 theme (spec "Theme — Top Hat", D20): dynamic colour on Android 12 and above, the
- * Top Hat scheme below that, light and dark following the system, expressive motion.
+ * The bespoke ("Stagecraft") theme: fixed Top Hat tokens on every device (SD5, no dynamic colour),
+ * light and dark following the system. The tokens are provided through [Stagecraft]; a plain
+ * [MaterialTheme] underneath keeps Scaffold, sheets, menus and the interim 3.0 screens consistent.
  */
 @Composable
 fun NamesTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    MaterialExpressiveTheme(
-        colorScheme = colorScheme(darkTheme),
-        motionScheme = MotionScheme.expressive(),
-        typography = NamesTypography,
-        content = content,
-    )
+    CompositionLocalProvider(LocalStagecraftColors provides if (darkTheme) StagecraftDark else StagecraftLight) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) TopHatDark else TopHatLight,
+            typography = NamesTypography,
+            content = content,
+        )
+    }
 }
 
-@Composable
-private fun colorScheme(darkTheme: Boolean): ColorScheme =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val context = LocalContext.current
-        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-    } else {
-        if (darkTheme) TopHatDark else TopHatLight
-    }
+/** Entry point to the Stagecraft design tokens: `Stagecraft.colors.gold`, … */
+object Stagecraft {
+    val colors: StagecraftColors
+        @Composable @ReadOnlyComposable
+        get() = LocalStagecraftColors.current
+}
