@@ -24,9 +24,11 @@ object StagecraftSprings {
 }
 
 /**
- * Replaces `MotionScheme.expressive()` so Material components and the interim 3.0 screens that read
- * `MaterialTheme.motionScheme` keep a springy feel. Spatial specs are built around the toggle spring;
- * effects specs are critically damped (as in M3's own schemes), so colours and fades don't overshoot.
+ * Replaces 3.0's expressive motion scheme so Material components and the interim screens that read
+ * `MaterialTheme.motionScheme` keep a springy feel. Default spatial is the toggle spring; fast and slow
+ * are a little more damped so quick moves and long travels settle without a wobble. Interim note for
+ * S4/S6: this is bouncier than 3.0's (0.8, 380), so `animateContentSize` and the reveal overshoot more.
+ * Effects specs are critically damped (as in M3's own schemes), so colours and fades don't overshoot.
  */
 internal object StagecraftMotionScheme : MotionScheme {
     override fun <T> fastSpatialSpec(): FiniteAnimationSpec<T> = spring(0.6f, 1400f)

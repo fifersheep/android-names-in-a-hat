@@ -1,5 +1,6 @@
 package uk.lobsterdoodle.namepicker.ui.theme
 
+import android.annotation.SuppressLint
 import android.media.AudioAttributes
 import android.os.Build
 import android.os.VibrationAttributes
@@ -40,7 +41,11 @@ sealed interface HapticEffect {
 
 internal const val REPEAT_GAP_MS = 60L
 
-/** The spec's table, with its fallbacks below API 29, 30 and 34. */
+/**
+ * The spec's table, with its fallbacks below API 29, 30 and 34. Lint can't see that [sdkInt] gates the
+ * newer constants (it's a parameter, for testing), hence the suppression.
+ */
+@SuppressLint("InlinedApi")
 fun hapticFor(moment: HapticMoment, sdkInt: Int): HapticEffect = when (moment) {
     HapticMoment.SlipToggle, HapticMoment.PutBack -> HapticEffect.Feedback(HapticFeedbackConstants.CLOCK_TICK)
     HapticMoment.CountStep -> HapticEffect.Feedback(
