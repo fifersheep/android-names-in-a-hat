@@ -6,7 +6,7 @@ ticket-id: NAM-15
 tracker-synced: In Review
 mode: full
 platforms: 
-phase: reporting
+phase: wind-down
 branch: flow/stagecraft-theme-kit
 worktree: 
 created: 2026-12-07
@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-PR #34 open (https://github.com/fifersheep/android-names-in-a-hat/pull/34); NAM-15 → In Review. Holding at gate 2 for merge approval.
+Gate 2 approved (merge once CI green). Next: wind-down — learnings, mark complete on the branch, push, wait for CI, squash-merge PR #34, NAM-15 → Done, cleanup.
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
@@ -22,6 +22,7 @@ PR #34 open (https://github.com/fifersheep/android-names-in-a-hat/pull/34); NAM-
 - 2026-12-09 plan-review: critic found 2 blocking (Paint.hasGlyph checks the fallback chain → switch to generated DM Serif code-point set; VIBRATE conflicts with docs/play-store-compliance.md:87,96) + advisories; plan revised
 - 2026-12-09 Q: keep VIBRATE given the compliance doc says no <uses-permission>? A: keep VIBRATE, update the compliance doc
 - 2026-12-09 gate 1: plan approved by user
+- 2026-12-09 gate 2: merge approved by user (once CI checks are green)
 
 ## Progress
 - [x] 1. Fonts and coverage — release APK 15,053,459 → 15,192,907 B (+139,448 B ≈ 136 KB, AC2 ≤ 180 KB; assembleRelease, signed locally); DM Serif coverage 43 ranges / 333 code points
