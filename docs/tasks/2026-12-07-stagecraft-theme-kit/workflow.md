@@ -6,7 +6,7 @@ ticket-id: NAM-15
 tracker-synced: In Engineering
 mode: full
 platforms: 
-phase: reporting
+phase: implementation
 branch: flow/stagecraft-theme-kit
 worktree: 
 created: 2026-12-07
@@ -39,3 +39,4 @@ Review done (review.md): 1 blocking fixed (button min constraints), 3 advisories
 - 2026-12-09 Task 5: play-store-compliance.md — only the "verify before each upload" check was changed to allow VIBRATE; the line-87 bullet describes the shipped v2.6.1 and stays historical. HapticMoment splits the spec's "slip toggle, put back" row into SlipToggle + PutBack
 - 2026-12-09 Task 6: added ui/components/StagePreviews.kt (light+dark multipreview annotation) — not in plan file list; PressableButton is private behind Gold/Ink/GhostButton
 - 2026-12-09 Task 4 (found in review): StagecraftMotionScheme fast/slow spatial also change damping (0.6/1400, 0.65/300), not only stiffness as plan said — documented in KDoc
+- 2026-12-09 reporting → implementation (backward): report re-verify showed 1 new lint warning from this branch (UseOfNonLambdaOffsetOverload, StageButtons.kt press offset); fixing before the PR

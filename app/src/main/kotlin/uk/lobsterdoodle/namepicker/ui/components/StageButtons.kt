@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import uk.lobsterdoodle.namepicker.R
 import uk.lobsterdoodle.namepicker.ui.theme.NamesTheme
@@ -84,7 +85,7 @@ private fun PressableButton(
     ) {
         Row(
             Modifier
-                .offset(y = depth)
+                .offset { IntOffset(0, depth.roundToPx()) }
                 .defaultMinSize(minHeight = StageButtonHeight)
                 .clip(CircleShape)
                 .background(fill)
