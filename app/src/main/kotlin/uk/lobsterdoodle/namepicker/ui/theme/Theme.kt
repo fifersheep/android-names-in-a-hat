@@ -23,6 +23,7 @@ fun NamesTheme(
     CompositionLocalProvider(LocalStagecraftColors provides if (darkTheme) StagecraftDark else StagecraftLight) {
         MaterialTheme(
             colorScheme = if (darkTheme) TopHatDark else TopHatLight,
+            motionScheme = StagecraftMotionScheme,
             typography = NamesTypography,
             content = content,
         )
@@ -36,4 +37,6 @@ object Stagecraft {
         get() = LocalStagecraftColors.current
 
     val type: StagecraftType get() = StagecraftType
+
+    val springs: StagecraftSprings get() = StagecraftSprings
 }

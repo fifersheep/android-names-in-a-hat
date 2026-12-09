@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-Implementation: Task 4 (motion).
+Implementation: Task 5 (haptics).
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
@@ -27,7 +27,7 @@ Implementation: Task 4 (motion).
 - [x] 1. Fonts and coverage — release APK 15,053,459 → 15,192,907 B (+139,448 B ≈ 136 KB, AC2 ≤ 180 KB; assembleRelease, signed locally); DM Serif coverage 43 ranges / 333 code points
 - [x] 2. Tokens and theme
 - [x] 3. Type and name fallback — NameFontTest 8/8, DrawChipSemanticsTest 4/4
-- [ ] 4. Motion
+- [x] 4. Motion — compiles; on-device spring check folded into Task 7 smoke
 - [ ] 5. Haptics
 - [ ] 6. Kit
 - [ ] 7. Close-out
