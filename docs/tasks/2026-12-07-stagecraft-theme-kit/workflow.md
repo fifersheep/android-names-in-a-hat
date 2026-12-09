@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-Implementation: Task 6 (kit).
+Implementation: Task 7 (close-out: NAM-15 comment on the 1.5 pin, full verify, emulator smoke).
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
@@ -29,7 +29,7 @@ Implementation: Task 6 (kit).
 - [x] 3. Type and name fallback — NameFontTest 8/8, DrawChipSemanticsTest 4/4
 - [x] 4. Motion — compiles; on-device spring check folded into Task 7 smoke
 - [x] 5. Haptics — HapticsTest 2/2 (every moment at API 26/29/30/34 + edges); lintDebug clean
-- [ ] 6. Kit
+- [x] 6. Kit — KitSmokeTest 2/2 (light + dark: ≥56 dp buttons, ≥48 dp Undo and menu item, actions fire, disabled not clickable); lintDebug clean
 - [ ] 7. Close-out
 
 ## Deviations
@@ -37,3 +37,4 @@ Implementation: Task 6 (kit).
 - 2026-12-09 Task 2: StagecraftColors also carries the extra pairs from contrast.py (onAccent, dockHint=hint, paneSoft, table, tableSoft, sheet, link, fieldHint) so later tickets use the checked values; plan named only the §Colour table
 - 2026-12-09 Task 3: name rule checks letters, digits and combining marks only (spec SD11 says "letter"); whitespace, punctuation and symbols incl. emoji are ignored — plan assumption had said emoji → system serif
 - 2026-12-09 Task 5: play-store-compliance.md — only the "verify before each upload" check was changed to allow VIBRATE; the line-87 bullet describes the shipped v2.6.1 and stays historical. HapticMoment splits the spec's "slip toggle, put back" row into SlipToggle + PutBack
+- 2026-12-09 Task 6: added ui/components/StagePreviews.kt (light+dark multipreview annotation) — not in plan file list; PressableButton is private behind Gold/Ink/GhostButton
