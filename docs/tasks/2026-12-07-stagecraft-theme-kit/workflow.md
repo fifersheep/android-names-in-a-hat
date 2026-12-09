@@ -3,7 +3,7 @@ task: stagecraft-theme-kit
 title: Bespoke S1 — Stagecraft theme and component kit
 ticket: NAM-15 — Bespoke S1: Stagecraft theme and component kit
 ticket-id: NAM-15
-tracker-synced: In Engineering
+tracker-synced: In Review
 mode: full
 platforms: 
 phase: reporting
@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-Review done (review.md): 1 blocking fixed (button min constraints), 3 advisories fixed, 1 recorded, 1 follow-up for S4/S6. Verify — scope: none (no platforms configured) — PASS at 8899975 (178 app tests). Next: reporting — report.md with evidence (screens/), open PR, move NAM-15 to In Review, hold at gate 2.
+PR #34 open (https://github.com/fifersheep/android-names-in-a-hat/pull/34); NAM-15 → In Review. Holding at gate 2 for merge approval.
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
