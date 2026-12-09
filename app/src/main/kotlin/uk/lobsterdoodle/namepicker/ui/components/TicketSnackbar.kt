@@ -18,6 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import uk.lobsterdoodle.namepicker.ui.theme.NamesTheme
 import uk.lobsterdoodle.namepicker.ui.theme.Stagecraft
@@ -57,10 +60,12 @@ fun TicketSnackbar(message: String, actionLabel: String?, onAction: () -> Unit, 
             modifier = Modifier.weight(1f).padding(vertical = 14.dp),
         )
         if (actionLabel != null) {
-            // The pill is drawn small; the 48 dp touch target surrounds it.
+            // The pill is drawn small; the 48 dp touch target surrounds it. Capitals are visual only:
+            // TalkBack (and tests) get the label as written, so "Undo" isn't spelt out.
             Box(
                 Modifier
                     .minimumInteractiveComponentSize()
+                    .semantics { contentDescription = actionLabel }
                     .clickable(role = Role.Button, onClick = onAction),
                 contentAlignment = Alignment.Center,
             ) {
@@ -69,6 +74,7 @@ fun TicketSnackbar(message: String, actionLabel: String?, onAction: () -> Unit, 
                     style = Stagecraft.type.monoLabel,
                     color = c.onGold,
                     modifier = Modifier
+                        .clearAndSetSemantics {}
                         .clip(CircleShape)
                         .background(c.gold)
                         .padding(horizontal = 14.dp, vertical = 8.dp),

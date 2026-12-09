@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -57,7 +58,8 @@ class KitSmokeTest {
             button(text).assertHeightIsAtLeast(56.dp).performClick()
         }
         button("Draw 2 more").assertIsNotEnabled()
-        button("UNDO").assertHeightIsAtLeast(48.dp).performClick()
+        compose.onNode(hasContentDescription("Undo") and hasClickAction()).assertHeightIsAtLeast(48.dp).performClick()
+        compose.onNodeWithText("UNDO").assertDoesNotExist()
         compose.onNodeWithText("Year 4 deleted").assertExists()
         button("Sort").assertHeightIsAtLeast(48.dp).performClick()
         assertEquals(listOf("gold", "ink", "ghost", "undo", "menu"), clicks)
