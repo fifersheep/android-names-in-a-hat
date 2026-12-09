@@ -6,7 +6,7 @@ ticket-id: NAM-15
 tracker-synced: In Review
 mode: full
 platforms: 
-phase: wind-down
+phase: complete
 branch: flow/stagecraft-theme-kit
 worktree: 
 created: 2026-12-07
@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-Gate 2 approved (merge once CI green). Next: wind-down — learnings, mark complete on the branch, push, wait for CI, squash-merge PR #34, NAM-15 → Done, cleanup.
+Complete. Learnings saved to memory (device verification: native-graphics capture; bespoke design: S1 status, VIBRATE, cmap fallback). Merge PR #34 once CI is green.
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
