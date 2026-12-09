@@ -2,11 +2,14 @@ package uk.lobsterdoodle.namepicker.ui.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -58,6 +61,18 @@ class KitSmokeTest {
         compose.onNodeWithText("Year 4 deleted").assertExists()
         button("Sort").assertHeightIsAtLeast(48.dp).performClick()
         assertEquals(listOf("gold", "ink", "ghost", "undo", "menu"), clicks)
+    }
+
+    @Test
+    fun `a fill-width button stretches its face not just its edge`() {
+        compose.setContent {
+            NamesTheme {
+                Box(Modifier.width(320.dp)) {
+                    GoldButton("Put back in the hat", {}, Modifier.fillMaxWidth())
+                }
+            }
+        }
+        button("Put back in the hat").assertWidthIsEqualTo(320.dp)
     }
 
     @Test

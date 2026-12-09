@@ -79,6 +79,8 @@ private fun PressableButton(
                 drawRoundRect(edge, topLeft = Offset(0f, e), size = Size(size.width, h), cornerRadius = CornerRadius(h / 2))
             }
             .padding(bottom = Edge),
+        // The caller's fill/weight/height reaches the face, so face and edge are always the same size.
+        propagateMinConstraints = true,
     ) {
         Row(
             Modifier
