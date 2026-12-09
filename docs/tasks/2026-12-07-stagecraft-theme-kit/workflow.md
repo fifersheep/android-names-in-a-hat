@@ -6,7 +6,7 @@ ticket-id: NAM-15
 tracker-synced: In Engineering
 mode: full
 platforms: 
-phase: implementation
+phase: code-review
 branch: flow/stagecraft-theme-kit
 worktree: 
 created: 2026-12-07
@@ -14,7 +14,7 @@ updated: 2026-12-09
 ---
 
 ## Next action
-Implementation: Task 7 (close-out: NAM-15 comment on the 1.5 pin, full verify, emulator smoke).
+All 7 tasks done. Verify — scope: none (no platforms configured); `./gradlew --no-watch-fs :app:assembleDebug :shared:allTests :app:testDebugUnitTest :app:lintDebug` PASS at 7f14b66. Next: code-review — flow-reviewer against main...HEAD and plan.md.
 
 ## Decision log
 - 2026-12-07 mode: full (confirmed by user) — tokens, 4 fonts, name fallback, haptics, motion, buttons across many files; open questions (which components still need material3 1.5)
@@ -30,7 +30,7 @@ Implementation: Task 7 (close-out: NAM-15 comment on the 1.5 pin, full verify, e
 - [x] 4. Motion — compiles; on-device spring check folded into Task 7 smoke
 - [x] 5. Haptics — HapticsTest 2/2 (every moment at API 26/29/30/34 + edges); lintDebug clean
 - [x] 6. Kit — KitSmokeTest 2/2 (light + dark: ≥56 dp buttons, ≥48 dp Undo and menu item, actions fire, disabled not clickable); lintDebug clean
-- [ ] 7. Close-out
+- [x] 7. Close-out — NAM-15 comment posted (only SegmentedListItem holds the 1.5 pin); full verify exit 0 (177 app unit tests, 0 failures); emulator smoke on niah_debug_api36 (API 36): light page #F3EFFA / card #FFFFFF, dark page #131318 / card #1F1F25 (pixel-picked); Bricolage + DM Serif visible; chip toggle, Draw 1 → reveal → Done, reset → Undo (restored "1 drawn"), delete Beta → Undo (restored), Edit list opens — all as before
 
 ## Deviations
 <!-- record at the moment they happen, never reconstructed later -->
